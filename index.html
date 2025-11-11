@@ -80,11 +80,11 @@
 
         const data = doc.data(); // 데이터 추출
         
-        // 🚨 1. 동적 URL 및 날짜 변환
+       
         const imageUrl = data.imageURL || 'https://via.placeholder.com/200'; // 이미지 URL 또는 플레이스홀더
         const displayDate = data.날짜 ? data.날짜.toDate().toLocaleDateString() : '날짜 없음'; // Firestore Timestamp를 JavaScript Date로 변환
         
-        // 🚨 2. 불필요한 </div> 제거 및 동적 데이터 삽입
+       
         var 템플릿 = `
             <div class="product">
                 <div class="thumbnail" style="background-image: url('${imageUrl}')"></div>
@@ -94,11 +94,12 @@
                     <p class="price">${data.가격}원</p>
                     <p class="float-end">?0</p>
                 </div>
-            </div>`; // <-- 🚨 마지막 </div> 제거됨
+            </div>`; 
 
         $('.container.mt-3').append(템플릿); // 템플릿 삽입 
       });
     })
   </script>
 </body>
+
 </html>
